@@ -1,4 +1,5 @@
 name: Build and deploy Zensical documentation
+# Documentation content refreshed; rebuild the published site.
 
 on:
   push:
