@@ -1,56 +1,40 @@
 # Braille Transcription Ledger
 
-An accessible Java desktop application for tracking document-transcription projects managed by teachers of students with visual impairments (TVIs) and transcription staff. It records project and participant-related metadata, uses an embedded H2 database, and generates PDF reports.
+Accessible desktop application for tracking braille and accessible-document transcription projects. The application uses a Swing interface, an embedded H2 database, configurable JSON option lists, and PDF reporting.
 
 [Source repository](https://github.com/mrhunsaker/BrailleTranscriptionLedger) · [Issues](https://github.com/mrhunsaker/BrailleTranscriptionLedger/issues)
 
-## Core workflow
-
-1. Launch the application JAR.
-2. Create or select a transcription project.
-3. Enter or select the relevant student, teacher/TVI, school, subject, and project details.
-4. Maintain project status and related tracking information in the application.
-5. Generate PDF reports when documentation or billing records are required.
-
-The application reads dropdown choices from JSON configuration resources. No separately administered database server is required.
-
 ## Build and run
 
-Java 17 or newer and Maven are the documented primary build requirements.
+The repository README is the authoritative build guide. Java 17 or newer is required; Maven is the primary supported build.
 
-```bash
+```sh
+mvn test
 mvn -DskipTests package
 java -jar target/*-shaded.jar
 ```
 
-For more verbose logging:
+Set and back up the database location deliberately before using the application with operational records.
 
-```bash
-java -DLOG_LEVEL=DEBUG -jar target/*-shaded.jar
-```
+## Application workflow
 
-## Database location
+- **Project Setup:** create a transcription project and its initial details.
+- **Project Status:** add time and project-element tracking to an existing project.
+- **Projects:** review, filter, and open the folder associated with a selected project.
+- **PDF report:** generate a report for a selected date range and project scope.
 
-The H2 database path can be configured. The documented precedence is:
+See [Data, configuration, and localization](data-and-configuration.md) for option files, database location, localization, and data-protection notes.
 
-1. Command-line argument: `--dbpath=<path>` (omit the `.db` suffix).
-2. Environment variable: `LEDGER_DB_PATH`.
-3. `db.path` in `config.properties`.
-4. User-home default: `~/.brailleledger/ledger`, when present.
-5. `app_home/ledger` in the application root, when present.
-6. Working-directory default: `./ledger`.
+- [Sample project and report walkthrough](sample-project-walkthrough.md) — a synthetic end-to-end example covering project creation, status entry, project review, and PDF report checks.
 
-Example:
+## Accessibility and privacy
 
-```bash
-java -jar target/*-shaded.jar --dbpath=/data/braille-ledger
-```
+The application includes keyboard and screen-reader support features; test the packaged build with the intended Java runtime, operating system, and assistive technology. Accessibility depends on the full runtime environment, not documentation alone.
 
-Back up the database before upgrading or moving it. Student, client, and billing records may contain sensitive personal information; protect database files and PDF exports.
+The database, project folders, and exported reports may contain sensitive student, school, and billing information. Use synthetic values in public examples and keep operational data in access-controlled locations.
 
-## Technical references
+## Additional resources
 
-- [Data, configuration, and localization](data-and-configuration.md)
-- [Accessibility guide](https://github.com/mrhunsaker/BrailleTranscriptionLedger/blob/main/Accessibility.md)
-- [Application source](https://github.com/mrhunsaker/BrailleTranscriptionLedger/tree/main/src/main/java)
 - [Repository README](https://github.com/mrhunsaker/BrailleTranscriptionLedger/blob/main/README.md)
+- [Accessibility notes](https://github.com/mrhunsaker/BrailleTranscriptionLedger/blob/main/Accessibility.md)
+- [Change history](https://github.com/mrhunsaker/BrailleTranscriptionLedger/blob/main/CHANGES.md)
