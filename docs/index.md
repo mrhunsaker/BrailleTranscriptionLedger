@@ -59,3 +59,9 @@ The application is designed for keyboard and assistive-technology use. Validate 
 ## Further information
 
 The repository README includes additional build-system details, database configuration, and testing notes. For a useful bug report, include Java version, operating system, build command, launch arguments, database location (not private database contents), and logs.
+
+## Technical and accessibility references
+
+- [Data, configuration, and localization](data-and-configuration.md)
+- [Accessibility guide](https://github.com/mrhunsaker/BrailleTranscriptionLedger/blob/main/Accessibility.md)
+- [Application source](https://github.com/mrhunsaker/BrailleTranscriptionLedger/tree/main/src/main/java)
