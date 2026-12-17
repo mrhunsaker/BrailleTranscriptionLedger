@@ -1,0 +1,6 @@
+site_name: BrailleTranscriptionLedger
+site_description: Initial project documentation.
+repo_url: https://github.com/mrhunsaker/BrailleTranscriptionLedger
+
+theme:
+  name: catppuccin
