@@ -71,10 +71,11 @@ public class SubmitFlowIntegrationTest {
             // Dispose the JFrame so the AWT event-dispatch thread cannot keep
             // the Maven test JVM alive after the assertions complete.
             if (gui != null) {
+                LedgerGUI guiToDispose = gui;
                 try {
-                    SwingUtilities.invokeAndWait(gui::dispose);
+                    SwingUtilities.invokeAndWait(guiToDispose::dispose);
                 } catch (Exception ignored) {
-                    gui.dispose();
+                    guiToDispose.dispose();
                 }
             }
             LedgerGUI.TEST_ROOT_OVERRIDE = originalTestRoot;
