@@ -218,3 +218,14 @@ Braille Transcription Ledger is a desktop application designed to help teachers 
         ---
 
         If you'd like, I can now: (A) run `mvn -DskipTests package` to update the shaded JAR, (B) run the smoke start and show the tail of the log, or (C) push a branch and open a PR with these README updates. Tell me which to run next.
+
+
+## Automated tests
+
+The Maven CI workflow runs the JUnit suite under Xvfb so Swing integration tests can construct UI components in a headless Linux runner. Run the equivalent command locally on Linux with a virtual display installed:
+
+```bash
+xvfb-run --auto-servernum mvn --batch-mode package
+```
+
+The submit-flow integration test uses a temporary application root and a synthetic project record. New tests should preserve that isolation and must not touch a live ledger database.
