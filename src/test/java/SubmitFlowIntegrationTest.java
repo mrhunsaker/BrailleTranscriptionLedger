@@ -3,6 +3,8 @@ import BrailleTranscriptionLedger.LedgerGUI;
 import java.nio.file.*;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.stream.Stream;
+import javax.swing.SwingUtilities;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class SubmitFlowIntegrationTest {
@@ -11,6 +13,8 @@ public class SubmitFlowIntegrationTest {
     public void submitCreatesProjectFolderAndMovesDb() throws Exception {
         Path tempRoot = Files.createTempDirectory("ledger-submit-test");
         String originalUserDir = System.getProperty("user.dir");
+        String originalTestRoot = LedgerGUI.TEST_ROOT_OVERRIDE;
+        LedgerGUI gui = null;
         try {
             // make temp root the working directory
             System.setProperty("user.dir", tempRoot.toAbsolutePath().toString());
@@ -22,7 +26,7 @@ public class SubmitFlowIntegrationTest {
             // Tell application code to treat tempRoot as the program root
             LedgerGUI.TEST_ROOT_OVERRIDE = tempRoot.toAbsolutePath().toString();
             // Start GUI (do not display)
-            LedgerGUI gui = new LedgerGUI(new String[0]);
+            gui = new LedgerGUI(new String[0]);
 
             // Use reflection to set private fields required by submitData
             setPrivateField(gui, "dateField", "2025-09-10");
@@ -64,8 +68,21 @@ public class SubmitFlowIntegrationTest {
 
         } finally {
             // cleanup and restore working dir
+            // Dispose the JFrame so the AWT event-dispatch thread cannot keep
+            // the Maven test JVM alive after the assertions complete.
+            if (gui != null) {
+                try {
+                    SwingUtilities.invokeAndWait(gui::dispose);
+                } catch (Exception ignored) {
+                    gui.dispose();
+                }
+            }
+            LedgerGUI.TEST_ROOT_OVERRIDE = originalTestRoot;
             System.setProperty("user.dir", originalUserDir);
-            Files.walk(tempRoot).sorted((a,b)->b.compareTo(a)).forEach(p -> { try { Files.deleteIfExists(p); } catch (Exception e) {} });
+            try (Stream<Path> paths = Files.walk(tempRoot)) {
+                paths.sorted((a,b)->b.compareTo(a))
+                    .forEach(p -> { try { Files.deleteIfExists(p); } catch (Exception ignored) {} });
+            }
         }
     }
 
